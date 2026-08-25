@@ -1,0 +1,12 @@
+{
+  "apiVersion": "client.murchalka.dev/v1",
+  "kind": "AgentUiDocument",
+  "viewId": "murchalka.agent.chat",
+  "version": 1,
+  "fallback": "standard.document",
+  "accessibility": {
+    "keyboardNavigation": true,
+    "liveRegion": "polite",
+    "reducedMotion": true
+  }
+}

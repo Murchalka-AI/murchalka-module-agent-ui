@@ -1,0 +1,55 @@
+apiVersion: modules.murchalka.dev/v1
+kind: Module
+metadata:
+  id: dev.murchalka.agent-ui
+  name: Murchalka Agent UI
+  version: 0.1.0
+  publisher: dev.murchalka
+  description: Agent UI module for the Phase 5 minimal profile.
+  license: Apache-2.0
+compatibility:
+  moduleSdk: ">=0.2.0 <0.3.0"
+  runtime: ">=0.1.0 <0.3.0"
+  moduleProtocol: "1"
+artifacts:
+  runtime:
+    - id: agent-ui-process
+      mode: process
+      os: [linux, windows, macos]
+      architectures: [x64, arm64]
+      entrypoint: runtime/process/Murchalka.AgentUi
+      digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+      protocolVersion: 1
+  client:
+    - id: agent-ui-standard
+      target: [web, desktop, mobile, xr]
+      mode: declarative
+      entrypoint: client/agent-ui.document.json
+      digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+provides:
+  capabilities:
+    - id: agent-ui.document
+      category: client.agent-ui
+      version: 1.0.0
+      contract: schemas/capabilities/agent-ui.document.json
+      cardinality: manyConsumers
+      scope: [global, tenant, workspace, person, session, module]
+      execution:
+        kind: requestResponse
+        idempotency: readOnly
+        timeout: 5s
+permissions: {}
+health:
+  startupTimeout: 15s
+  readiness: { interval: 2s, timeout: 2s, failureThreshold: 3 }
+  liveness: { interval: 30s, timeout: 2s, failureThreshold: 3 }
+activation:
+  mode: automaticWhenTrusted
+  failurePolicy: rollback
+  hotReload: true
+  drainTimeout: 30s
+upgrade:
+  strategy: sideBySide
+  rollbackWindow: 7d
+  stateMigration: none
+
