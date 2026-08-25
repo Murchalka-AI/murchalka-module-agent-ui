@@ -3,13 +3,13 @@ kind: Module
 metadata:
   id: dev.murchalka.agent-ui
   name: Murchalka Agent UI
-  version: 0.1.0
+  version: 0.2.1
   publisher: dev.murchalka
   description: Agent UI module for the Phase 5 minimal profile.
   license: Apache-2.0
 compatibility:
-  moduleSdk: ">=0.2.0 <0.3.0"
-  runtime: ">=0.1.0 <0.3.0"
+  moduleSdk: ">=0.2.0 <0.2.99"
+  runtime: ">=0.1.0 <0.2.99"
   moduleProtocol: "1"
 artifacts:
   runtime:
@@ -52,4 +52,3 @@ upgrade:
   strategy: sideBySide
   rollbackWindow: 7d
   stateMigration: none
-
